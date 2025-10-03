@@ -1,0 +1,45 @@
+openapi: "3.0.3"
+info:
+  version: 1.0.0
+  title: Cricket Achievements (Cric API Service)
+  description: Cricket Achievements Service API Specification
+paths:
+  /rmb/v1/workspaces:
+    post:
+      operationId: "createWorkspace"
+      tags: [Workspaces]
+      summary: Create a new workspace
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkspaceRequest"
+      responses:
+        "201":
+          description: Workspace created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateWorkspaceResponse"
+
+# Should only the request and response structures. API Domain models should be written in
+components:
+  schemas:
+    CreateWorkspaceRequest:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+    CreateWorkspaceResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      required:
+        - id
+        - name
