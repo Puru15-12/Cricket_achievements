@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.3.3'
     id 'io.spring.dependency-management' version '1.1.6'
-    id "org.openapi.generator" version "7.8.0"
+    id "org.openapi.generator" version "7.15.0"
 }
 
 group = 'com.cricket'
@@ -17,22 +17,26 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
 
 
     // Spring and OpenAPI Code Generator Dependencies
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-//    implementation 'org.springframework.boot:spring-boot-starter-actuator'
-//    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
-//    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'io.swagger.core.v3:swagger-annotations:2.2.22'
     implementation 'org.openapitools:jackson-databind-nullable:0.2.6'
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jdk8"
 
     // Other important dependencies - commented out DB related
-//    implementation 'com.github.kagkarlsson:db-scheduler-spring-boot-starter:11.6'
-//    implementation 'org.liquibase:liquibase-core'
-//    implementation 'io.azam.ulidj:ulidj:1.0.4'
+    implementation 'org.liquibase:liquibase-core'
+    implementation 'io.azam.ulidj:ulidj:1.0.4'
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 }
 
 springBoot {
@@ -42,6 +46,22 @@ springBoot {
 allprojects {
     repositories {
         mavenCentral()
+    }
+}
+
+tasks.withType(JavaCompile) {
+    dependsOn tasks.openApiGenerate
+}
+
+tasks.named("build") {
+    dependsOn("openApiGenerate")
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "$buildDir/generated/openapi-spring-boot/src/main/java"
+        }
     }
 }
 
@@ -55,17 +75,39 @@ openApiGenerate {
     groupId = "com.cricket"
     id = "cricket-achievements"
     validateSpec = true
-
     // https://github.com/OpenAPITools/openapi-generator/blob/master/docs/generators/spring.md#config-options
     configOptions = [
-            delegatePattern        : "true",
-            interfaceOnly          : "true",
-            dateLibrary            : "java8",
-            java8                  : "true",
-            library                : "spring-boot",
-            useSpringBoot3         : "true",
-            hideGenerationTimestamp: "true",
-            useOptional            : "false",
-            useTags                : "true"
+            delegatePattern                   : "true",
+            interfaceOnly                     : "true",
+            dateLibrary                       : "java8",
+            java8                             : "true",
+            library                           : "spring-boot",
+            useSpringBoot3                    : "true",
+            hideGenerationTimestamp           : "true",
+            useOptional                       : "false",
+            useTags                           : "true",
+            openApiNullable                   : "false",
+            useLombok                         : "true",
+            additionalModelTypeAnnotations    : "@lombok.Builder(toBuilder = true)"
     ]
+}
+
+tasks.register('createMigrationFile') {
+    doLast {
+        def desc = project.findProperty("desc")
+        def author = project.findProperty("author") ?: "unknown"
+
+        if (!desc) {
+            throw new GradleException("Please provide a description: -Pdesc='your_description'")
+        }
+
+        javaexec {
+            main = 'com.cricket.commons.LiquibaseMigrationGenerator'
+            classpath = sourceSets.main.runtimeClasspath
+            args desc, author
+        }
+    }
+
+    //Format of the command to run this task:
+    //./gradlew createMigrationFile -Pdesc="add_your_description" -Pauthor="your_name"
 }

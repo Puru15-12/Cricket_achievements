@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+        file: db/changelog/changelog_20251009165145_create_players_table.sql
+  - include:
+        file: db/changelog/changelog_20251009180550_create_grounds_table.sql
+  - include:
+        file: db/changelog/changelog_20251009181256_create_achievements_table.sql
+  - include:
+        file: db/changelog/changelog_20251009183007_alter_existing_tables.sql
+  - include:
+        file: db/changelog/changelog_20251021174239_change_id_from_uuid_to_varchar.sql

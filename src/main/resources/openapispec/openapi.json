@@ -1,10 +1,10 @@
 {
   "openapi": "3.0.1",
-      "info": {
-        "title": "Achievements Service API",
-        "version": "1.0.0",
-        "description": "This is a sample API to demonstrate OpenAPI specification."
-      },
+  "info": {
+    "title": "Achievements Service API",
+    "version": "1.0.0",
+    "description": "This is a sample API to demonstrate OpenAPI specification."
+  },
   "tags": [
     {
       "name": "achievements",
@@ -14,21 +14,36 @@
   "paths": {
     "/achievements": {
       "get": {
-        "tags": [
-          "achievements"
+        "tags": ["achievements"],
+        "summary": "List or filter achievements",
+        "description": "Retrieve achievements. Supports optional filtering by player, category, and achievement type.",
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "query",
+            "required": false,
+            "description": "Filter achievements by player ID.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Filter achievements by category.",
+            "schema": {
+              "type": "string",
+              "enum": ["Batting", "Bowling", "Fielding"]
+            }
+          }
         ],
-        "summary": "Get all achievements",
-        "description": "Retrieve a list of all achievements.",
         "responses": {
           "200": {
-            "description": "A list of achievements.",
+            "description": "List of achievements.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Achievement"
-                  }
+                  "items": { "$ref": "#/components/schemas/Achievement" }
                 }
               }
             }
@@ -46,7 +61,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Achievement"
+                "$ref": "#/components/schemas/CreateAchievementRequest"
               }
             }
           }
@@ -57,13 +72,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "example": "achv123"
-                    }
-                  }
+                  "$ref": "#/components/schemas/createAchievementResponse"
                 }
               }
             }
@@ -109,45 +118,27 @@
         }
       }
     },
-    "/players/{playerId}/achievements": {
+    "/players": {
       "get": {
-        "tags": [
-          "achievements"
-        ],
-        "summary": "Get all achievements for a player",
-        "description": "Retrieve all achievements for a specific player using their ID.",
-        "parameters": [
-          {
-            "name": "playerId",
-            "in": "path",
-            "required": true,
-            "description": "ID of the player whose achievements to retrieve.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "tags": ["players"],
+        "summary": "Get all players",
+        "description": "Retrieve a list of all players.",
         "responses": {
           "200": {
-            "description": "List of achievements for the specified player.",
+            "description": "List of players.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Achievement"
+                    "$ref": "#/components/schemas/Player"
                   }
                 }
               }
             }
-          },
-          "404": {
-            "description": "Player not found or no achievements available."
           }
         }
-      }
-    },
-    "/players": {
+      },
       "post": {
         "tags": [
           "players"
@@ -159,7 +150,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Player"
+                "$ref": "#/components/schemas/createPlayerRequest"
               }
             }
           }
@@ -170,13 +161,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "example": "player123"
-                    }
-                  }
+                  "$ref": "#/components/schemas/createPlayerResponse"
                 }
               }
             }
@@ -186,10 +171,116 @@
           }
         }
       }
+    },
+    "/ground": {
+      "post": {
+        "tags": [
+          "ground"
+        ],
+        "summary": "Add a new ground",
+        "description": "Add a new ground to the system.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGroundRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ground created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createGroundResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate Ground."
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CreateAchievementRequest": {
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string",
+            "example": "player123"
+          },
+          "groundId": {
+            "type": "string",
+            "example": "ground123"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Batting",
+              "Bowling",
+              "Fielding"
+            ]
+          },
+          "achievement_type": {
+            "type": "string",
+            "enum": [
+              "Century",
+              "Five-Wicket Haul",
+              "Ten-Wicket Haul"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "example": "Scored a century in a test match."
+          },
+          "localDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-10-15"
+          },
+          "opposition": {
+            "type": "string",
+            "example": "Australia"
+          },
+          "performance": {
+            "type": "object",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BattingPerformance"
+              },
+              {
+                "$ref": "#/components/schemas/BowlingPerformance"
+              }
+            ]
+          }
+        },
+        "required": [
+          "playerId",
+          "groundId",
+          "category",
+          "achievement_type",
+          "description",
+          "localDate",
+          "opposition",
+          "performance"
+        ]
+      },
+      "createAchievementResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "achv123"
+          }
+        }
+      },
       "Achievement": {
         "type": "object",
         "properties": {
@@ -205,11 +296,19 @@
           },
           "category": {
             "type": "string",
-            "enum": ["Batting", "Bowling", "Fielding"]
+            "enum": [
+              "Batting",
+              "Bowling",
+              "Fielding"
+            ]
           },
           "achievement_type": {
             "type": "string",
-            "enum": ["Century", "Five-Wicket Haul", "Ten-Wicket Haul"]
+            "enum": [
+              "Century",
+              "Five-Wicket Haul",
+              "Ten-Wicket Haul"
+            ]
           },
           "description": {
             "type": "string",
@@ -223,9 +322,53 @@
           "opposition": {
             "type": "string",
             "example": "Australia"
+          },
+          "performance": {
+            "type": "object",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BattingPerformance"
+              },
+              {
+                "$ref": "#/components/schemas/BowlingPerformance"
+              }
+            ]
           }
-        },
-        "required": ["id", "player", "ground", "category", "achievement_type", "description", "localDate", "opposition"]
+        }
+      },
+      "createPlayerRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "gamer01"
+          },
+          "country": {
+            "type": "string",
+            "example": "India"
+          },
+          "battingStyle": {
+            "type": "string",
+            "example": "Right-hand bat"
+          },
+          "bowlingStyle": {
+            "type": "string",
+            "example": "Right-arm offbreak"
+          },
+          "team": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "createPlayerResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "player123"
+          }
+        }
       },
       "Player": {
         "type": "object",
@@ -276,6 +419,60 @@
             "example": "India"
           }
         }
+      },
+      "CreateGroundRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Stadium A"
+          },
+          "city": {
+            "type": "string",
+            "example": "Kolkata"
+          },
+          "country": {
+            "type": "string",
+            "example": "India"
+          }
+        }
+      },
+      "createGroundResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "ground123"
+          }
+        }
+      },
+      "BattingPerformance": {
+        "type": "object",
+        "properties": {
+          "runs": {
+            "type": "integer",
+            "example": 200
+          },
+          "notOut": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": ["runs", "notOut"]
+      },
+      "BowlingPerformance": {
+        "type": "object",
+        "properties": {
+          "wickets": {
+            "type": "integer",
+            "example": 6
+          },
+          "runsConceded": {
+            "type": "integer",
+            "example": 12
+          }
+        },
+        "required": ["wickets", "runsConceded"]
       }
     }
   }
