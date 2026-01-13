@@ -1,0 +1,5 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: ID of the player

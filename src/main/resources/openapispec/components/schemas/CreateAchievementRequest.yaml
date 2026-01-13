@@ -1,0 +1,42 @@
+type: object
+properties:
+  playerId:
+    type: string
+    example: "player123"
+  groundId:
+    type: string
+    example: "ground123"
+  category:
+    type: string
+    enum:
+      - Batting
+      - Bowling
+      - Fielding
+  achievementType:
+    type: string
+    enum:
+      - Century
+      - Five-Wicket Haul
+      - Ten-Wicket Haul
+  description:
+    type: string
+    description: Description of the achievement
+  localDate:
+    type: string
+    format: date
+    description: Date of the achievement
+  opposition:
+    type: string
+    description: Opposing team or country
+  battingPerformance:
+    $ref: './BattingPerformance.yaml'
+  bowlingPerformance:
+    $ref: './BowlingPerformance.yaml'
+required:
+  - playerId
+  - groundId
+  - category
+  - achievementType
+  - description
+  - localDate
+  - opposition

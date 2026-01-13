@@ -1,0 +1,44 @@
+playerSocialMedia:
+  post:
+    summary: Add player social media
+    description: Add social media account for a player.
+    operationId: CreatePlayerSocialMedia
+    tags: [players]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreatePlayerSocialMediaRequest.yaml'
+    responses:
+      '201':
+        description: Social media added successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreatePlayerSocialMediaResponse.yaml'
+      '409':
+        description: Social media platform already exists for player.
+
+playerSocialMediaById:
+  get:
+    summary: Get player social media
+    description: Retrieve all social media accounts for a player.
+    operationId: GetPlayerSocialMedia
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: ID of the player.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Player social media accounts.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/PlayerSocialMediaResponse.yaml'
+      '404':
+        description: Player not found.

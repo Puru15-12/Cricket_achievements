@@ -1,0 +1,35 @@
+type: object
+properties:
+  id:
+    type: string
+    example: "achv123"
+  player:
+    $ref: './Player.yaml'
+  ground:
+    $ref: './Ground.yaml'
+  category:
+    type: string
+    enum:
+      - Batting
+      - Bowling
+      - Fielding
+  achievement_type:
+    type: string
+    enum:
+      - Century
+      - Five-Wicket Haul
+      - Ten-Wicket Haul
+  description:
+    type: string
+    example: "Scored a century in a test match."
+  localDate:
+    type: string
+    format: date
+    example: "2023-10-15"
+  opposition:
+    type: string
+    example: "Australia"
+  performance:
+    oneOf:
+      - $ref: './BattingPerformance.yaml'
+      - $ref: './BowlingPerformance.yaml'

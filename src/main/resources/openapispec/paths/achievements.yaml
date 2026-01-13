@@ -1,0 +1,52 @@
+achievements:
+  get:
+    summary: List or filter achievements
+    description: Retrieve achievements. Supports optional filtering by player, category, and achievement type.
+    operationId: GetAchievements
+    tags: [achievements]
+    parameters:
+      - name: playerId
+        in: query
+        required: false
+        description: Filter achievements by player ID.
+        schema:
+          type: string
+      - name: category
+        in: query
+        required: false
+        description: Filter achievements by category.
+        schema:
+          type: string
+          enum:
+            - Batting
+            - Bowling
+            - Fielding
+    responses:
+      '200':
+        description: List of achievements.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/schemas/Achievement.yaml'
+  post:
+    summary: Create a new achievement
+    description: Add a new achievement to the list.
+    operationId: CreateAchievement
+    tags: [achievements]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreateAchievementRequest.yaml'
+    responses:
+      '201':
+        description: Achievement created successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreateAchievementResponse.yaml'
+      '409':
+        description: Duplicate Achievement.

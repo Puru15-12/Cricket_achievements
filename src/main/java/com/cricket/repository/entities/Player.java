@@ -13,6 +13,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 
+import java.time.LocalDate;
+import java.util.Date;
+
 
 @Entity
 @Table(name = "players")
@@ -26,6 +29,12 @@ public class Player extends AuditableEntity {
     @NotNull
     private String name;
 
+    @NotNull
+    private String fullName;
+
+    private String nickname;
+
+    @NotNull
     @Enumerated(EnumType.STRING)
     private Country country;
 
@@ -34,4 +43,16 @@ public class Player extends AuditableEntity {
     private String bowlingStyle;
 
     private String team;
+
+    private LocalDate dateOfBirth;
+
+    private String birthPlace;
+
+    private Integer heightCm;
+
+    private Integer jerseyNumber;
+
+    private String imageUrl;
+
+    private String countryFlag;
 }

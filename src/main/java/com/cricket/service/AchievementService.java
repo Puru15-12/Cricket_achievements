@@ -7,8 +7,8 @@ import com.cricket.api.model.Achievement;
 import com.cricket.api.model.CreateAchievementRequest;
 import com.cricket.api.model.CreateAchievementResponse;
 import com.cricket.repository.AchievementRepository;
-import com.cricket.repository.PlayerRepository;
 import com.cricket.repository.GroundRepository;
+import com.cricket.repository.PlayerRepository;
 import com.cricket.repository.entities.Achievements;
 import com.cricket.repository.entities.Category;
 import com.cricket.repository.entities.Ground;
@@ -20,8 +20,6 @@ import java.util.Optional;
 import static com.cricket.service.mapper.ResponseMapper.mapToAchievementRepoRequest;
 import static com.cricket.service.mapper.ResponseMapper.mapToApiResponse;
 import static com.cricket.service.mapper.ResponseMapper.mapToCreateAchievementResponse;
-import static com.cricket.service.mapper.ResponseMapper.mapToRepoPlayerFromAchievement;
-import static com.cricket.service.mapper.ResponseMapper.mapToRepoGroundFromAchievement;
 
 @Service
 public class AchievementService {

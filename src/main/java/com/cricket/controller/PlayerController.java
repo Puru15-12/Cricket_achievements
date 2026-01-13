@@ -5,10 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cricket.api.PlayersApi;
 import com.cricket.api.model.CreatePlayerRequest;
 import com.cricket.api.model.CreatePlayerResponse;
-import com.cricket.api.model.Player;
 import com.cricket.service.PlayerService;
-
-import java.util.List;
 
 @RestController
 public class PlayerController implements PlayersApi {
@@ -20,13 +17,12 @@ public class PlayerController implements PlayersApi {
     }
 
     @Override
-    public ResponseEntity<CreatePlayerResponse> playersPost(CreatePlayerRequest player) {
-        return playerService.createPlayer(player);
+    public ResponseEntity<CreatePlayerResponse> createPlayer(CreatePlayerRequest createPlayerRequest) {
+        return playerService.createPlayer(createPlayerRequest);
     }
-
-    @Override
-    public ResponseEntity<List<Player>> playersGet() {
-        // Implementation for getting player details can be added here
-        return playerService.getAllPlayers();
-    }
+    //
+    //@Override
+    //public ResponseEntity<CreatePlayerAchievementResponse> createPlayerAchievement(CreatePlayerAchievementRequest createPlayerAchievementRequest) {
+    //    return playerService.createPlayerAchievement(createPlayerAchievementRequest);
+    //}
 }

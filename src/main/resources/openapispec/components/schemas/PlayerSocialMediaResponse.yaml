@@ -1,0 +1,33 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: Unique identifier for the player
+  socialMedia:
+    type: array
+    items:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum: [instagram, twitter, facebook, youtube]
+          description: Social media platform name
+        url:
+          type: string
+          description: Full URL to the player's profile
+          example: "https://instagram.com/virat.kohli"
+        username:
+          type: string
+          description: Username on the platform
+          example: "@virat.kohli"
+        followers:
+          type: integer
+          format: int64
+          description: Number of followers
+          example: 270000000
+      required:
+        - platform
+        - url
+required:
+  - playerId
+  - socialMedia

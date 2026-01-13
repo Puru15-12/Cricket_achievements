@@ -1,0 +1,54 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: ID of the player
+  format:
+    type: string
+    enum: [Test, ODI, T20I, IPL]
+    description: Cricket format
+  debutDate:
+    type: string
+    format: date
+    description: Date of debut
+  debutAgainst:
+    type: string
+    description: Opponent for debut match
+  debutVenue:
+    type: string
+    description: Venue of debut match
+  matches:
+    type: integer
+    description: Total matches played
+  innings:
+    type: integer
+    description: Total innings played
+  runs:
+    type: integer
+    description: Total runs scored
+  highestScore:
+    type: string
+    description: Highest score
+  average:
+    type: number
+    format: double
+    description: Batting average
+  strikeRate:
+    type: number
+    format: double
+    description: Strike rate
+  hundreds:
+    type: integer
+    description: Number of centuries
+  fifties:
+    type: integer
+    description: Number of half-centuries
+  wickets:
+    type: integer
+    description: Total wickets taken
+  bestBowling:
+    type: string
+    description: Best bowling figures
+required:
+  - playerId
+  - format

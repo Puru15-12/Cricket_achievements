@@ -1,0 +1,19 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: Unique identifier for the player
+  profile:
+    $ref: './PlayerProfileResponse.yaml'
+  biodata:
+    $ref: './PlayerBiodataResponse.yaml'
+  socialMedia:
+    $ref: './PlayerSocialMediaResponse.yaml'
+  careerHighlights:
+    $ref: './PlayerCareerHighlightResponse.yaml'
+  formatStats:
+    $ref: './PlayerFormatStatsResponse.yaml'
+  achievements:
+    $ref: './PlayerAchievementsResponse.yaml'
+required:
+  - playerId

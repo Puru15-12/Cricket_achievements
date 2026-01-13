@@ -1,0 +1,12 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: Unique identifier for the player
+  biography:
+    type: string
+    description: Detailed biography of the player
+    example: "Virat Kohli is widely regarded as one of the greatest batsmen in the history of cricket."
+required:
+  - playerId
+  - biography

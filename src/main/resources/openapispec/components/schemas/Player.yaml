@@ -1,0 +1,20 @@
+type: object
+properties:
+  id:
+    type: string
+    example: "player123"
+  name:
+    type: string
+    example: "gamer01"
+  country:
+    type: string
+    example: "India"
+  battingStyle:
+    type: string
+    example: "Right-hand bat"
+  bowlingStyle:
+    type: string
+    example: "Right-arm offbreak"
+  team:
+    type: string
+    nullable: true

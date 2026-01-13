@@ -1,0 +1,21 @@
+ground:
+  post:
+    summary: Add a new ground
+    description: Add a new ground to the system.
+    operationId: CreateGround
+    tags: [ground]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreateGroundRequest.yaml'
+    responses:
+      '201':
+        description: Ground created successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreateGroundResponse.yaml'
+      '409':
+        description: Duplicate Ground.

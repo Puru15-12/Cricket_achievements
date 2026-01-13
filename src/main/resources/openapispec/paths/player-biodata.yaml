@@ -1,0 +1,67 @@
+playerBiodata:
+  post:
+    summary: Create player biodata
+    description: Add biodata for a player.
+    operationId: CreatePlayerBiodata
+    tags: [players]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreatePlayerBiodataRequest.yaml'
+    responses:
+      '201':
+        description: Player biodata created successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreatePlayerBiodataResponse.yaml'
+      '409':
+        description: Biodata already exists.
+
+playerBiodataById:
+  get:
+    summary: Get player biodata
+    description: Retrieve biodata for a specific player.
+    operationId: GetPlayerBiodata
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: ID of the player.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Player biodata.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/PlayerBiodataResponse.yaml'
+      '404':
+        description: Biodata not found.
+  put:
+    summary: Update player biodata
+    description: Update biodata for a player.
+    operationId: UpdatePlayerBiodata
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: ID of the player.
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/UpdatePlayerBiodataRequest.yaml'
+    responses:
+      '200':
+        description: Biodata updated successfully.
+      '404':
+        description: Player not found.

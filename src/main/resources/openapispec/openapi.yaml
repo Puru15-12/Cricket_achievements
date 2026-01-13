@@ -1,45 +1,104 @@
-openapi: "3.0.3"
+openapi: 3.0.1
 info:
+  title: Achievements Service API
   version: 1.0.0
-  title: Cricket Achievements (Cric API Service)
-  description: Cricket Achievements Service API Specification
-paths:
-  /rmb/v1/workspaces:
-    post:
-      operationId: "createWorkspace"
-      tags: [Workspaces]
-      summary: Create a new workspace
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CreateWorkspaceRequest"
-      responses:
-        "201":
-          description: Workspace created successfully
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CreateWorkspaceResponse"
+  description: This is a sample API to demonstrate OpenAPI specification.
 
-# Should only the request and response structures. API Domain models should be written in
+tags:
+  - name: achievements
+    description: API's related to achievements
+  - name: players
+    description: API's related to players
+  - name: ground
+    description: API's related to grounds
+
+paths:
+  /achievements:
+    $ref: './paths/achievements.yaml#/achievements'
+  /achievements/{id}:
+    $ref: './paths/achievements-by-id.yaml#/achievementsById'
+  /players:
+    $ref: './paths/players.yaml#/players'
+  /players/{playerId}:
+    $ref: './paths/player-profile-data.yaml#/playerProfileData'
+  /players/{playerId}/biodata:
+    $ref: './paths/player-biodata.yaml#/playerBiodataById'
+  /players/biodata:
+    $ref: './paths/player-biodata.yaml#/playerBiodata'
+  /players/{playerId}/social-media:
+    $ref: './paths/player-social-media.yaml#/playerSocialMediaById'
+  /players/social-media:
+    $ref: './paths/player-social-media.yaml#/playerSocialMedia'
+  /players/{playerId}/career-highlights:
+    $ref: './paths/player-career-highlights.yaml#/playerCareerHighlightsById'
+  /players/career-highlights:
+    $ref: './paths/player-career-highlights.yaml#/playerCareerHighlights'
+  /players/{playerId}/format-stats:
+    $ref: './paths/player-format-stats.yaml#/playerFormatStatsById'
+  /players/format-stats:
+    $ref: './paths/player-format-stats.yaml#/playerFormatStats'
+  /players/{playerId}/achievements:
+    $ref: './paths/player-achievements.yaml#/playerAchievementsById'
+  /players/achievements:
+    $ref: './paths/player-achievements.yaml#/playerAchievements'
+  /ground:
+    $ref: './paths/ground.yaml#/ground'
+
 components:
   schemas:
-    CreateWorkspaceRequest:
-      type: object
-      properties:
-        name:
-          type: string
-      required:
-        - name
-    CreateWorkspaceResponse:
-      type: object
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-      required:
-        - id
-        - name
+    CreateAchievementRequest:
+      $ref: './components/schemas/CreateAchievementRequest.yaml'
+    CreateAchievementResponse:
+      $ref: './components/schemas/CreateAchievementResponse.yaml'
+    Achievement:
+      $ref: './components/schemas/Achievement.yaml'
+    CreatePlayerRequest:
+      $ref: './components/schemas/CreatePlayerRequest.yaml'
+    CreatePlayerResponse:
+      $ref: './components/schemas/CreatePlayerResponse.yaml'
+    Player:
+      $ref: './components/schemas/Player.yaml'
+    CreateGroundRequest:
+      $ref: './components/schemas/CreateGroundRequest.yaml'
+    CreateGroundResponse:
+      $ref: './components/schemas/CreateGroundResponse.yaml'
+    Ground:
+      $ref: './components/schemas/Ground.yaml'
+    BattingPerformance:
+      $ref: './components/schemas/BattingPerformance.yaml'
+    BowlingPerformance:
+      $ref: './components/schemas/BowlingPerformance.yaml'
+    PlayerProfileOverallResponse:
+      $ref: './components/schemas/PlayerProfileOverallResponse.yaml'
+    PlayerBiodataResponse:
+      $ref: './components/schemas/PlayerBiodataResponse.yaml'
+    PlayerSocialMediaResponse:
+      $ref: './components/schemas/PlayerSocialMediaResponse.yaml'
+    PlayerCareerHighlightResponse:
+      $ref: './components/schemas/PlayerCareerHighlightResponse.yaml'
+    PlayerFormatStatsResponse:
+      $ref: './components/schemas/PlayerFormatStatsResponse.yaml'
+    PlayerAchievementsResponse:
+      $ref: './components/schemas/PlayerAchievementsResponse.yaml'
+    CreatePlayerBiodataRequest:
+      $ref: './components/schemas/CreatePlayerBiodataRequest.yaml'
+    CreatePlayerBiodataResponse:
+      $ref: './components/schemas/CreatePlayerBiodataResponse.yaml'
+    UpdatePlayerBiodataRequest:
+      $ref: './components/schemas/UpdatePlayerBiodataRequest.yaml'
+    CreatePlayerSocialMediaRequest:
+      $ref: './components/schemas/CreatePlayerSocialMediaRequest.yaml'
+    CreatePlayerSocialMediaResponse:
+      $ref: './components/schemas/CreatePlayerSocialMediaResponse.yaml'
+    CreatePlayerCareerHighlightRequest:
+      $ref: './components/schemas/CreatePlayerCareerHighlightRequest.yaml'
+    CreatePlayerCareerHighlightResponse:
+      $ref: './components/schemas/CreatePlayerCareerHighlightResponse.yaml'
+    CreatePlayerFormatStatsRequest:
+      $ref: './components/schemas/CreatePlayerFormatStatsRequest.yaml'
+    CreatePlayerFormatStatsResponse:
+      $ref: './components/schemas/CreatePlayerFormatStatsResponse.yaml'
+    CreatePlayerAchievementRequest:
+      $ref: './components/schemas/CreatePlayerAchievementRequest.yaml'
+    CreatePlayerAchievementResponse:
+      $ref: './components/schemas/CreatePlayerAchievementResponse.yaml'

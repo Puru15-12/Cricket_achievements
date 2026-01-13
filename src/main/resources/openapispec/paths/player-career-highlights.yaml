@@ -1,0 +1,44 @@
+playerCareerHighlights:
+  post:
+    summary: Add player career highlight
+    description: Add a career highlight for a player.
+    operationId: CreatePlayerCareerHighlight
+    tags: [players]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreatePlayerCareerHighlightRequest.yaml'
+    responses:
+      '201':
+        description: Career highlight added successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreatePlayerCareerHighlightResponse.yaml'
+      '400':
+        description: Invalid request.
+
+playerCareerHighlightsById:
+  get:
+    summary: Get player career highlights
+    description: Retrieve all career highlights for a player.
+    operationId: GetPlayerCareerHighlights
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: ID of the player.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Player career highlights.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/PlayerCareerHighlightResponse.yaml'
+      '404':
+        description: Player not found.

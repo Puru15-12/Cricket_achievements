@@ -67,7 +67,7 @@ sourceSets {
 
 openApiGenerate {
     generatorName = "spring"
-    inputSpec = "$projectDir/src/main/resources/openapispec/openapi.json"
+    inputSpec = "$projectDir/src/main/resources/openapispec/openapi.yaml"
     outputDir = "$projectDir/build/generated/openapi-spring-boot"
     apiPackage = "com.cricket.api"
     modelPackage = "com.cricket.api.model"
@@ -77,18 +77,17 @@ openApiGenerate {
     validateSpec = true
     // https://github.com/OpenAPITools/openapi-generator/blob/master/docs/generators/spring.md#config-options
     configOptions = [
-            delegatePattern                   : "true",
-            interfaceOnly                     : "true",
-            dateLibrary                       : "java8",
-            java8                             : "true",
-            library                           : "spring-boot",
-            useSpringBoot3                    : "true",
-            hideGenerationTimestamp           : "true",
-            useOptional                       : "false",
-            useTags                           : "true",
-            openApiNullable                   : "false",
-            useLombok                         : "true",
-            additionalModelTypeAnnotations    : "@lombok.Builder(toBuilder = true)"
+            delegatePattern                : "true",
+            interfaceOnly                  : "true",
+            dateLibrary                    : "java8",
+            java8                          : "true",
+            library                        : "spring-boot",
+            useSpringBoot3                 : "true",
+            hideGenerationTimestamp        : "true",
+            useOptional                    : "false",
+            useTags                        : "true",
+            openApiNullable                : "false",
+            useOneOfInterfaces             : "true"
     ]
 }
 

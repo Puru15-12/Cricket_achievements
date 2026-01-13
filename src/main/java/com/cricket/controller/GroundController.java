@@ -17,7 +17,7 @@ public class GroundController implements GroundApi {
     }
 
     @Override
-    public ResponseEntity<CreateGroundResponse> groundPost(CreateGroundRequest createGroundRequest) {
-        return groundService.groundPost(createGroundRequest);
+    public ResponseEntity<CreateGroundResponse> createGround(CreateGroundRequest createGroundRequest) {
+        return groundService.createGround(createGroundRequest);
     }
 }

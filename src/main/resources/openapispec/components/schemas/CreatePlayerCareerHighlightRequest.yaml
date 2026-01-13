@@ -1,0 +1,11 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: ID of the player
+  highlight:
+    type: string
+    description: Career highlight text
+required:
+  - playerId
+  - highlight

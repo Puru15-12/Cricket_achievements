@@ -1,0 +1,11 @@
+type: object
+properties:
+  wickets:
+    type: integer
+    description: Wickets taken
+  runsConceded:
+    type: integer
+    description: Runs conceded
+required:
+  - wickets
+  - runsConceded

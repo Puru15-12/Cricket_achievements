@@ -9,3 +9,9 @@ databaseChangeLog:
         file: db/changelog/changelog_20251009183007_alter_existing_tables.sql
   - include:
         file: db/changelog/changelog_20251021174239_change_id_from_uuid_to_varchar.sql
+  - include:
+        file: db/changelog/changelog_20260111151505_add_more_player_details_column.sql
+  - include:
+        file: db/changelog/changelog_20260111152603_add_more_tables.sql
+  - include:
+        file: db/changelog/changelog_20260113014638_add_performance_column_achievements_table.sql

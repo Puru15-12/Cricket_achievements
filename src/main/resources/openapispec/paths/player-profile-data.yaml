@@ -1,0 +1,24 @@
+playerProfileData:
+  get:
+    summary: Retrieve player profile data
+    description: Fetches the profile data for a specific player by their unique identifier.
+    operationId: GetPlayerProfile
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: The unique identifier of the player.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Successful retrieval of player profile data
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/PlayerProfileOverallResponse.yaml'
+      '404':
+        description: Player not found
+      '500':
+        description: Internal server error

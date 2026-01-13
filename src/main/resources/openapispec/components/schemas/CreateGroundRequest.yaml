@@ -1,0 +1,11 @@
+type: object
+properties:
+  name:
+    type: string
+    example: "Stadium A"
+  city:
+    type: string
+    example: "Kolkata"
+  country:
+    type: string
+    example: "India"

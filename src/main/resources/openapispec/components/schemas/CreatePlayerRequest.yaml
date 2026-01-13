@@ -1,0 +1,42 @@
+type: object
+properties:
+  name:
+    type: string
+    description: The player's Name
+  fullName:
+    type: string
+    description: The player's Full Name
+  nickname:
+    type: string
+    description: The player's Nickname
+  dateOfBirth:
+    type: string
+    format: date
+    description: The player's Date of Birth
+  birthPlace:
+    type: string
+    description: The player's Birth Place
+  country:
+    type: string
+    description: The player's Country
+  battingStyle:
+    type: string
+    description: The player's Batting Style
+  bowlingStyle:
+    type: string
+    description: The player's Bowling Style
+  jerseyNumber:
+    type: integer
+    description: The player's Jersey Number
+  height:
+    type: integer
+    description: The player's Height
+  team:
+    type: string
+    description: The player's Team
+  imageUrl:
+    type: string
+    description: The player's Image URL
+  countryFlag:
+    type: string
+    description: The player's Country Flag URL

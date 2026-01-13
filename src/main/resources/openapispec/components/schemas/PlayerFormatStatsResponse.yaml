@@ -1,0 +1,49 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: Unique identifier for the player
+  formatStats:
+    type: array
+    items:
+      type: object
+      properties:
+        format:
+          type: string
+          enum: [Test, ODI, T20I, IPL]
+        # Debut information
+        debutDate:
+          type: string
+          format: date
+          example: "2011-06-20"
+        debutAgainst:
+          type: string
+          example: "West Indies"
+        debutVenue:
+          type: string
+          example: "Wankhede Stadium, Mumbai"
+        # Career statistics
+        matches:
+          type: integer
+        innings:
+          type: integer
+        runs:
+          type: integer
+        highestScore:
+          type: string
+        average:
+          type: number
+          format: double
+        strikeRate:
+          type: number
+          format: double
+        hundreds:
+          type: integer
+        fifties:
+          type: integer
+        wickets:
+          type: integer
+        bestBowling:
+          type: string
+      required:
+        - format

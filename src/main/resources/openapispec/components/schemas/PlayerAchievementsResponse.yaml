@@ -1,0 +1,33 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: Unique identifier for the player
+  achievements:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the achievement
+        title:
+          type: string
+          maxLength: 150
+          description: Achievement title
+          example: "2008 U-19 World Cup Winner"
+        year:
+          type: string
+          maxLength: 20
+          description: Year of achievement
+          example: "2008"
+        description:
+          type: string
+          description: Detailed description of the achievement
+          example: "Led India to victory in the 2008 U-19 World Cup as captain"
+      required:
+        - id
+        - title
+required:
+  - playerId
+  - achievements

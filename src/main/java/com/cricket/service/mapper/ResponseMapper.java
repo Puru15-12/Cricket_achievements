@@ -6,20 +6,28 @@ import com.cricket.api.model.CreateAchievementRequest;
 import com.cricket.api.model.CreateAchievementResponse;
 import com.cricket.api.model.CreateGroundRequest;
 import com.cricket.api.model.CreateGroundResponse;
+import com.cricket.api.model.CreatePlayerAchievementRequest;
 import com.cricket.api.model.CreatePlayerRequest;
 import com.cricket.api.model.CreatePlayerResponse;
 import com.cricket.api.model.Ground;
 import com.cricket.api.model.Player;
 import com.cricket.repository.entities.Achievements;
+import com.cricket.repository.entities.PlayerAchievements;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class ResponseMapper {
 
+    public record BattingPerformance(int runs, boolean notOut) {}
+
+    public record BowlingPerformance(int wickets, int runsConceded) {}
+
     public static List<Achievement> mapToApiResponse(List<Achievements> achievementsList) {
         return achievementsList.stream()
-                .map(achievements -> Achievement.builder()
+                .map(achievements -> new Achievement()
                         .id(achievements.getId())
                         .player(mapToApiPlayer(achievements.getPlayer()))
                         .ground(mapToApiGround(achievements.getGround()))
@@ -40,7 +48,6 @@ public class ResponseMapper {
                                         ? achievements.getOpponentCountry().name()
                                         : null
                         )
-                        .build()
                 )
                 .collect(Collectors.toList());
     }
@@ -49,25 +56,24 @@ public class ResponseMapper {
         if (playerEntity == null) {
             return null;
         }
-        return Player.builder()
+        return new Player()
                 .id(playerEntity.getId())
                 .name(playerEntity.getName())
                 .country(playerEntity.getCountry().name())
                 .battingStyle(playerEntity.getBattingStyle())
                 .bowlingStyle(playerEntity.getBowlingStyle())
-                .build();
+                .team(playerEntity.getTeam());
     }
 
     public static Ground mapToApiGround(com.cricket.repository.entities.Ground groundEntity) {
         if (groundEntity == null) {
             return null;
         }
-        return Ground.builder()
+        return new Ground()
                 .id(groundEntity.getId())
                 .name(groundEntity.getName())
                 .country(groundEntity.getCountry().name())
-                .city(groundEntity.getCity())
-                .build();
+                .city(groundEntity.getCity());
     }
 
     public static com.cricket.repository.entities.Player mapToEntityPlayer(CreatePlayerRequest player) {
@@ -77,12 +83,20 @@ public class ResponseMapper {
 
         return com.cricket.repository.entities.Player.builder()
                 .name(player.getName())
+                .fullName(player.getFullName())
+                .nickname(player.getNickname())
                 .country(player.getCountry() != null
                         ? com.cricket.repository.entities.Country.valueOf(player.getCountry().toUpperCase())
                         : null)
                 .battingStyle(player.getBattingStyle())
                 .bowlingStyle(player.getBowlingStyle())
                 .team(player.getTeam())
+                .dateOfBirth(player.getDateOfBirth())
+                .birthPlace(player.getBirthPlace())
+                .heightCm(player.getHeight())
+                .jerseyNumber(player.getJerseyNumber())
+                .imageUrl(player.getImageUrl())
+                .countryFlag(player.getCountryFlag())
                 .build();
     }
 
@@ -91,9 +105,8 @@ public class ResponseMapper {
         if (playerEntity == null) {
             return null;
         }
-        CreatePlayerResponse response = CreatePlayerResponse.builder()
-                .id(playerEntity.getId())
-                .build();
+        CreatePlayerResponse response = new CreatePlayerResponse()
+                .id(playerEntity.getId());
 
         return ResponseEntity.status(201).body(response);
     }
@@ -118,9 +131,8 @@ public class ResponseMapper {
             return null;
         }
 
-        CreateGroundResponse response = CreateGroundResponse.builder()
-                .id(groundEntity.getId())
-                .build();
+        CreateGroundResponse response = new CreateGroundResponse()
+                .id(groundEntity.getId());
 
         return ResponseEntity.status(201).body(response);
     }
@@ -156,6 +168,24 @@ public class ResponseMapper {
             return null;
         }
 
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode performance;
+
+        if (request.getBattingPerformance() != null) {
+            performance = objectMapper.valueToTree(
+                    request.getBattingPerformance()
+            );
+        } else if (request.getBowlingPerformance() != null) {
+            performance = objectMapper.valueToTree(
+                    request.getBowlingPerformance()
+            );
+        } else {
+            throw new IllegalArgumentException(
+                    "Either batting or bowling performance must be provided"
+            );
+        }
+
+
         return Achievements.builder()
                 .player(com.cricket.repository.entities.Player.builder().build())
                 .ground(com.cricket.repository.entities.Ground.builder().build())
@@ -164,6 +194,7 @@ public class ResponseMapper {
                 .description(request.getDescription())
                 .achievementDate(request.getLocalDate())
                 .opponentCountry(com.cricket.repository.entities.Country.valueOf(request.getOpposition().toUpperCase()))
+                .performance(performance)
                 .build();
     }
 
@@ -172,10 +203,25 @@ public class ResponseMapper {
             return null;
         }
 
-        CreateAchievementResponse response = CreateAchievementResponse.builder()
-                .id(achievementEntity.getId())
-                .build();
+        CreateAchievementResponse response = new CreateAchievementResponse()
+                .id(achievementEntity.getId());
 
         return ResponseEntity.status(201).body(response);
+    }
+
+
+    public static ResponseEntity<PlayerAchievements> mapToEntityPlayerAchievement(CreatePlayerAchievementRequest request) {
+
+        if(request == null) {
+            return null;
+        }
+
+        PlayerAchievements playerAchievements = PlayerAchievements.builder()
+                .title(request.getTitle())
+                .year(request.getYear())
+                .description(null) // Assuming description is handled elsewhere
+                .build();
+
+        return ResponseEntity.status(201).body(playerAchievements);
     }
 }

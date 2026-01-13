@@ -1,0 +1,23 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: ID of the player
+  platform:
+    type: string
+    enum: [instagram, twitter, facebook, youtube]
+    description: Social media platform
+  url:
+    type: string
+    description: URL to the player's profile
+  username:
+    type: string
+    description: Username on the platform
+  followers:
+    type: integer
+    format: int64
+    description: Number of followers
+required:
+  - playerId
+  - platform
+  - url

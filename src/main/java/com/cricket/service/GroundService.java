@@ -19,7 +19,7 @@ public class GroundService {
         this.groundRepository = groundRepository;
     }
 
-    public ResponseEntity<CreateGroundResponse> groundPost(CreateGroundRequest createGroundRequest) {
+    public ResponseEntity<CreateGroundResponse> createGround(CreateGroundRequest createGroundRequest) {
         Ground ground = mapToRepoGround(createGroundRequest);
 
         Ground response = groundRepository.save(ground);

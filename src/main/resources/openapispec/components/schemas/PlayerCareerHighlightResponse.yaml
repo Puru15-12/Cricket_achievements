@@ -1,0 +1,19 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: Unique identifier for the player
+  careerHighlights:
+    type: array
+    items:
+      type: object
+      properties:
+        highlight:
+          type: string
+          description: Career highlight text
+          example: "Led India to victory in the 2008 U-19 World Cup as captain"
+      required:
+        - highlight
+required:
+  - playerId
+  - careerHighlights

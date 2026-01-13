@@ -1,0 +1,7 @@
+type: object
+properties:
+  biography:
+    type: string
+    description: Updated biography text
+required:
+  - biography

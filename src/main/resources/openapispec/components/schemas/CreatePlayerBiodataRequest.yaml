@@ -1,0 +1,11 @@
+type: object
+properties:
+  playerId:
+    type: string
+    description: ID of the player
+  biography:
+    type: string
+    description: Detailed biography of the player
+required:
+  - playerId
+  - biography

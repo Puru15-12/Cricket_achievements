@@ -1,0 +1,22 @@
+achievementsById:
+  get:
+    summary: Get an achievement by ID
+    description: Retrieve a specific achievement using its ID.
+    operationId: GetAchievementById
+    tags: [achievements]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID of the achievement to retrieve.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Achievement details.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/Achievement.yaml'
+      '404':
+        description: Achievement not found.

@@ -1,0 +1,14 @@
+type: object
+properties:
+  id:
+    type: string
+    example: "ground123"
+  name:
+    type: string
+    example: "Stadium A"
+  city:
+    type: string
+    example: "Kolkata"
+  country:
+    type: string
+    example: "India"

@@ -1,0 +1,44 @@
+playerFormatStats:
+  post:
+    summary: Add player format stats
+    description: Add statistics for a specific format for a player.
+    operationId: CreatePlayerFormatStats
+    tags: [players]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreatePlayerFormatStatsRequest.yaml'
+    responses:
+      '201':
+        description: Format stats added successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreatePlayerFormatStatsResponse.yaml'
+      '409':
+        description: Stats already exist for this format.
+
+playerFormatStatsById:
+  get:
+    summary: Get player format stats
+    description: Retrieve all format statistics for a player.
+    operationId: GetPlayerFormatStats
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: ID of the player.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Player format statistics.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/PlayerFormatStatsResponse.yaml'
+      '404':
+        description: Player not found.

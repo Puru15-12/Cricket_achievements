@@ -23,14 +23,14 @@ public class AchievementController implements AchievementsApi {
     }
 
     @Override
-    public ResponseEntity<List<Achievement>> achievementsGet(String playerId, String category) {
+    public ResponseEntity<List<Achievement>> getAchievements(String playerId, String category) {
         Category mappedCategory = mapCategory(category);
         List<Achievement> achievements = achievementService.getAllAchievements(playerId, mappedCategory);
         return ResponseEntity.ok(achievements);
     }
 
     @Override
-    public ResponseEntity<CreateAchievementResponse> achievementsPost(CreateAchievementRequest createAchievementRequest) {
+    public ResponseEntity<CreateAchievementResponse> createAchievement(CreateAchievementRequest createAchievementRequest) {
         return achievementService.createAchievement(createAchievementRequest);
     }
 
