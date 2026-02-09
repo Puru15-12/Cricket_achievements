@@ -40,3 +40,12 @@ properties:
   countryFlag:
     type: string
     description: The player's Country Flag URL
+  biodata:
+    type: object
+    description: Optional player biography. When provided, created with the same id as the player.
+    properties:
+      biography:
+        type: string
+        description: Detailed biography of the player
+    required:
+      - biography

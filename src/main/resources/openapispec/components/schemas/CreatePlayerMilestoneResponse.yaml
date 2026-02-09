@@ -2,4 +2,4 @@ type: object
 properties:
   id:
     type: string
-    description: ID of the achievement
+    description: ID of the milestone

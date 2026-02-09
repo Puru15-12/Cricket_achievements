@@ -1,0 +1,44 @@
+playerMilestones:
+  post:
+    summary: Add player milestone
+    description: Add a milestone for a player.
+    operationId: CreatePlayerMilestone
+    tags: [players]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/CreatePlayerMilestoneRequest.yaml'
+    responses:
+      '201':
+        description: Milestone added successfully.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreatePlayerMilestoneResponse.yaml'
+      '400':
+        description: Invalid request.
+
+playerMilestonesById:
+  get:
+    summary: Get player milestones
+    description: Retrieve all milestones for a player.
+    operationId: GetPlayerMilestones
+    tags: [players]
+    parameters:
+      - name: playerId
+        in: path
+        required: true
+        description: ID of the player.
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Player milestones.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/PlayerMilestonesResponse.yaml'
+      '404':
+        description: Player not found.

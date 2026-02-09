@@ -3,19 +3,13 @@ package com.cricket.service;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.cricket.api.model.CreatePlayerAchievementRequest;
-import com.cricket.api.model.CreatePlayerAchievementResponse;
 import com.cricket.api.model.CreatePlayerRequest;
 import com.cricket.api.model.CreatePlayerResponse;
-import com.cricket.api.model.Player;
 import com.cricket.repository.PlayerRepository;
-import com.cricket.repository.entities.PlayerAchievements;
-import com.cricket.service.mapper.ResponseMapper;
+import com.cricket.repository.entities.PlayerBiodata;
 
-import java.util.List;
-
-import static com.cricket.service.mapper.ResponseMapper.apiResponsePlayerMapper;
-import static com.cricket.service.mapper.ResponseMapper.mapToEntityPlayer;
+import static com.cricket.service.requestMapper.PlayerEntityMapper.mapToEntityPlayer;
+import static com.cricket.service.responseMapper.PlayerEntityMapper.apiResponsePlayerMapper;
 
 @Service
 public class PlayerService {
@@ -30,14 +24,15 @@ public class PlayerService {
     public ResponseEntity<CreatePlayerResponse> createPlayer(CreatePlayerRequest player) {
 
         com.cricket.repository.entities.Player repoPlayer = mapToEntityPlayer(player);
+
+        if(player.getBiodata() != null) {
+            PlayerBiodata playerBiodata = new PlayerBiodata();
+            playerBiodata.setPlayer(repoPlayer);
+            playerBiodata.setBiography(player.getBiodata().getBiography());
+            repoPlayer.setBiodata(playerBiodata);
+        }
         com.cricket.repository.entities.Player repoResponse = playerRepository.save(repoPlayer);
 
        return apiResponsePlayerMapper(repoResponse);
     }
-    //
-    //@Override
-    //public ResponseEntity<CreatePlayerAchievementResponse> createPlayerAchievement(CreatePlayerAchievementRequest createPlayerAchievementRequest) {
-    //
-    //    PlayerAchievements playerAchievements = mapToEntityPlayerAchievement(createPlayerAchievementRequest);
-    //}
 }

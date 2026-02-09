@@ -37,10 +37,10 @@ paths:
     $ref: './paths/player-format-stats.yaml#/playerFormatStatsById'
   /players/format-stats:
     $ref: './paths/player-format-stats.yaml#/playerFormatStats'
-  /players/{playerId}/achievements:
-    $ref: './paths/player-achievements.yaml#/playerAchievementsById'
-  /players/achievements:
-    $ref: './paths/player-achievements.yaml#/playerAchievements'
+  /players/{playerId}/milestones:
+    $ref: './paths/player-milestones.yaml#/playerMilestonesById'
+  /players/milestones:
+    $ref: './paths/player-milestones.yaml#/playerMilestones'
   /ground:
     $ref: './paths/ground.yaml#/ground'
 
@@ -78,8 +78,8 @@ components:
       $ref: './components/schemas/PlayerCareerHighlightResponse.yaml'
     PlayerFormatStatsResponse:
       $ref: './components/schemas/PlayerFormatStatsResponse.yaml'
-    PlayerAchievementsResponse:
-      $ref: './components/schemas/PlayerAchievementsResponse.yaml'
+    PlayerMilestonesResponse:
+      $ref: './components/schemas/PlayerMilestonesResponse.yaml'
     CreatePlayerBiodataRequest:
       $ref: './components/schemas/CreatePlayerBiodataRequest.yaml'
     CreatePlayerBiodataResponse:
@@ -98,7 +98,7 @@ components:
       $ref: './components/schemas/CreatePlayerFormatStatsRequest.yaml'
     CreatePlayerFormatStatsResponse:
       $ref: './components/schemas/CreatePlayerFormatStatsResponse.yaml'
-    CreatePlayerAchievementRequest:
-      $ref: './components/schemas/CreatePlayerAchievementRequest.yaml'
-    CreatePlayerAchievementResponse:
-      $ref: './components/schemas/CreatePlayerAchievementResponse.yaml'
+    CreatePlayerMilestoneRequest:
+      $ref: './components/schemas/CreatePlayerMilestoneRequest.yaml'
+    CreatePlayerMilestoneResponse:
+      $ref: './components/schemas/CreatePlayerMilestoneResponse.yaml'

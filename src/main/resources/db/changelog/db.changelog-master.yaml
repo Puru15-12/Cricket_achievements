@@ -15,3 +15,11 @@ databaseChangeLog:
         file: db/changelog/changelog_20260111152603_add_more_tables.sql
   - include:
         file: db/changelog/changelog_20260113014638_add_performance_column_achievements_table.sql
+  - include:
+        file: db/changelog/changelog_20260208012116_add_created_at_and_updated_at_wherever_required.sql
+  - include:
+        file: db/changelog/changelog_20260209183816_delete_format_table_and_edit_mappings.sql
+  - include:
+        file: db/changelog/changelog_20260209231812_change_highlights_column_to_json.sql
+  - include:
+        file: db/changelog/changelog_20260210011258_modify_table_name_player_achievements_to_milestones.sql

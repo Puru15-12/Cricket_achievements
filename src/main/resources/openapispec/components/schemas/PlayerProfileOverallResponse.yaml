@@ -13,7 +13,7 @@ properties:
     $ref: './PlayerCareerHighlightResponse.yaml'
   formatStats:
     $ref: './PlayerFormatStatsResponse.yaml'
-  achievements:
-    $ref: './PlayerAchievementsResponse.yaml'
+  milestones:
+    $ref: './PlayerMilestonesResponse.yaml'
 required:
   - playerId

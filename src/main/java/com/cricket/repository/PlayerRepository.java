@@ -6,5 +6,4 @@ import com.cricket.repository.entities.Player;
 
 @Repository
 public interface PlayerRepository extends JpaRepository<Player, String> {
-
 }

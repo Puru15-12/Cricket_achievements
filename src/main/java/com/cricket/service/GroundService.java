@@ -7,8 +7,8 @@ import com.cricket.api.model.CreateGroundResponse;
 import com.cricket.repository.GroundRepository;
 import com.cricket.repository.entities.Ground;
 
-import static com.cricket.service.mapper.ResponseMapper.mapToGroundResponse;
-import static com.cricket.service.mapper.ResponseMapper.mapToRepoGround;
+import static com.cricket.service.requestMapper.GroundEntityMapper.mapToRepoGround;
+import static com.cricket.service.responseMapper.GroundEntityMapper.mapToGroundResponse;
 
 @Service
 public class GroundService {
@@ -20,8 +20,8 @@ public class GroundService {
     }
 
     public ResponseEntity<CreateGroundResponse> createGround(CreateGroundRequest createGroundRequest) {
-        Ground ground = mapToRepoGround(createGroundRequest);
 
+        Ground ground = mapToRepoGround(createGroundRequest);
         Ground response = groundRepository.save(ground);
 
         return mapToGroundResponse(response);

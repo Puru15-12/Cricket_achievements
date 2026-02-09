@@ -17,9 +17,9 @@ import com.cricket.repository.entities.Player;
 import java.util.List;
 import java.util.Optional;
 
-import static com.cricket.service.mapper.ResponseMapper.mapToAchievementRepoRequest;
-import static com.cricket.service.mapper.ResponseMapper.mapToApiResponse;
-import static com.cricket.service.mapper.ResponseMapper.mapToCreateAchievementResponse;
+import static com.cricket.service.requestMapper.PlayerAchievementsEntityMapper.mapToAchievementRepoRequest;
+import static com.cricket.service.responseMapper.PlayerAchievementEntityMapper.mapToApiResponse;
+import static com.cricket.service.responseMapper.PlayerAchievementEntityMapper.mapToCreateAchievementResponse;
 
 @Service
 public class AchievementService {
