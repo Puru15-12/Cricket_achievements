@@ -15,8 +15,12 @@ import com.cricket.api.model.CreatePlayerRequest;
 import com.cricket.api.model.CreatePlayerResponse;
 import com.cricket.api.model.CreatePlayerSocialMediaRequest;
 import com.cricket.api.model.CreatePlayerSocialMediaResponse;
+import com.cricket.api.model.Player;
+import com.cricket.api.model.PlayerProfileOverallResponse;
 import com.cricket.service.PlayerProfileHandlerService;
 import com.cricket.service.PlayerService;
+
+import java.util.List;
 
 @RestController
 public class PlayerController implements PlayersApi {
@@ -58,5 +62,15 @@ public class PlayerController implements PlayersApi {
     @Override
     public ResponseEntity<CreatePlayerSocialMediaResponse> createPlayerSocialMedia(CreatePlayerSocialMediaRequest createPlayerSocialMediaRequest) {
         return playerProfileHandlerService.createPlayerSocialMedia(createPlayerSocialMediaRequest);
+    }
+
+    @Override
+    public ResponseEntity<List<Player>> getPlayers() {
+        return playerService.getPlayers();
+    }
+
+    @Override
+    public ResponseEntity<PlayerProfileOverallResponse> getPlayerProfile(String playerId) {
+        return playerProfileHandlerService.getPlayerProfile(playerId);
     }
 }

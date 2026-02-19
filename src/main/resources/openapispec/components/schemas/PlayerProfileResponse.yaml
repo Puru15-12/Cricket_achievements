@@ -10,7 +10,7 @@ properties:
       type: string
       description: The player's Full Name
   nickname:
-      type: integer
+      type: string
       description: The player's Nickname
   dateOfBirth:
       type: string

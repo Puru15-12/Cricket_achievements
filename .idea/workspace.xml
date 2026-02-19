@@ -5,52 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="676c6ee3-3eb6-4191-a8e7-da47c860214d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerCareerHighlightsRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerFormatRecordsRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerSocialMediaProfileRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/FormatType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/PlayerCareerHighlights.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/PlayerFormatRecords.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/PlayerSocialMediaProfile.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/SocialMediaPlatform.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/PlayerProfileHandlerService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/requestMapper/GroundEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/requestMapper/PlayerAchievementsEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/requestMapper/PlayerEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/requestMapper/PlayerProfileEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/responseMapper/GroundEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/responseMapper/PlayerAchievementEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/responseMapper/PlayerEntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/responseMapper/PlayerProfileEntityMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/checksums/checksums.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.13/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/checksums/sha1-checksums.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/Application.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/Application.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/Utils/Mappers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/Utils/Mappers.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/controller/PlayerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/controller/PlayerController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerCareerHighlightsRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerCareerHighlightsRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerFormatRecordsRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerFormatRecordsRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerMilestoneRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerMilestoneRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/PlayerAchievements.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/entities/PlayerMilestones.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/service/AchievementService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/AchievementService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/service/GroundService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/GroundService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerSocialMediaProfileRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/repository/PlayerSocialMediaProfileRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/service/PlayerProfileHandlerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/PlayerProfileHandlerService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/service/PlayerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/cricket/service/PlayerService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/cricket/service/mapper/ResponseMapper.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/changelog/db.changelog-master.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/db/changelog/db.changelog-master.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerAchievementRequest.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerMilestoneRequest.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerAchievementResponse.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerMilestoneResponse.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerCareerHighlightRequest.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerCareerHighlightRequest.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerRequest.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/CreatePlayerRequest.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/PlayerAchievementsResponse.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/PlayerMilestonesResponse.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/PlayerProfileOverallResponse.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/PlayerProfileOverallResponse.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/openapi.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/openapi.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/paths/player-achievements.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/PlayerProfileResponse.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/openapispec/components/schemas/PlayerProfileResponse.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +74,7 @@
   "keyToString": {
     "Application.Application.executor": "Run",
     "Gradle.Build Cricket_achievements.executor": "Run",
-    "Gradle.Cricket_achievements [:com.cricket.Application.main()].executor": "Debug",
+    "Gradle.Cricket_achievements [:com.cricket.Application.main()].executor": "Run",
     "Gradle.Download Sources.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
